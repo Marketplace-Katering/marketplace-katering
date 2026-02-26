@@ -32,3 +32,6 @@ Route::get('/merchant/profile', [MerchantController::class, 'profile'])->name('m
 Route::post('/profile', [MerchantController::class, 'updateProfile'])->name('merchant.profile.update');
 
 Route::get('/merchant/menu', [MerchantController::class, 'menu'])->name('merchant.menu');
+Route::post('/merchant/menu', action: [MerchantController::class,'createMenu'])->name('merchant.menu.store');
+Route::delete('/merchant/menu/{menu}', [MerchantController::class,'deleteMenu'])->name('merchant.menu.delete');
+Route::put('/merchant/menu/{menu}',[MerchantController::class,'updateMenu'])->name('merchant.menu.update');

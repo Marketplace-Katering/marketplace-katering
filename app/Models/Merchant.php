@@ -21,4 +21,9 @@ class Merchant extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function menus()
+    {
+        return $this->hasMany(Menu::class);
+    }
 }
