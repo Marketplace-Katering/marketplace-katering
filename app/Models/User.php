@@ -21,6 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -44,7 +45,19 @@ class User extends Authenticatable
     ];
 
     public function Merchant()
-{
-    return $this->hasOne(Merchant::class);
-}
+    {
+        return $this->hasOne(Merchant::class);
+    }
+
+    // Order sebagai customer
+    public function customerOrders()
+    {
+        return $this->hasMany(Order::class, 'customer_id');
+    }
+
+    // Order sebagai merchant
+    public function merchantOrders()
+    {
+        return $this->hasMany(Order::class, 'merchant_id');
+    }
 }

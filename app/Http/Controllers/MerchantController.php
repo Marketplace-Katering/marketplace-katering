@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Menu;
 use App\Models\Merchant;
+use App\Models\Order;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -50,7 +51,7 @@ class MerchantController extends Controller
         $merchant = Auth::user()->merchant;
 
         if (!$merchant) {
-            abort(403);
+            return redirect()->route('merchant.profile')->with('error', 'Silakan lengkapi profil terlebih dahulu.');
         }
 
         $menus = $merchant->menus()->latest()->get();
@@ -118,5 +119,37 @@ class MerchantController extends Controller
         $menu->delete();
 
         return back()->with('success', 'Menu berhasil dihapus');
+    }
+
+    public function showOrders()
+    {
+        $user = auth()->user();
+
+        if (!$user->merchant) {
+            abort(403, 'Anda bukan merchant.');
+        }
+
+        $orders = Order::with(['customer', 'items.menu'])
+            ->where('merchant_id', $user->merchant->id)
+            ->latest()
+            ->get();
+
+        return view('merchant.order', compact('orders'));
+    }
+
+    public function updateStatus(Request $request, $id)
+    {
+        $request->validate([
+            'status' => 'required|in:pending,confirmed,completed,cancelled'
+        ]);
+
+        $order = Order::where('merchant_id', auth()->user()->merchant->id)
+            ->findOrFail($id);
+
+        $order->update([
+            'status' => $request->status
+        ]);
+
+        return back()->with('success', 'Status berhasil diperbarui.');
     }
 }

@@ -71,3 +71,76 @@ document.addEventListener('DOMContentLoaded', function() {
         if (e.target === editModal) closeModal();
     });
 });
+
+document.getElementById('searchMenuGrid').addEventListener('keyup', function() {
+    let value = this.value.toLowerCase();
+    let cards = document.querySelectorAll('.menu-card');
+
+    cards.forEach(card => {
+        // Cari teks di dalam judul h3 dan deskripsi p
+        let title = card.querySelector('h3').innerText.toLowerCase();
+        let desc = card.querySelector('p').innerText.toLowerCase();
+        
+        if (title.includes(value) || desc.includes(value)) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+});
+
+document.getElementById('searchMenuGrid').addEventListener('keyup', function() {
+    let value = this.value.toLowerCase();
+    let cards = document.querySelectorAll('.menu-card');
+
+    cards.forEach(card => {
+        // Cari teks di dalam judul h3 dan deskripsi p
+        let title = card.querySelector('h3').innerText.toLowerCase();
+        let desc = card.querySelector('p').innerText.toLowerCase();
+        
+        if (title.includes(value) || desc.includes(value)) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+});
+
+function showInvoice(orderId) {
+
+    fetch(`/orders/${orderId}/invoice`)
+        .then(res => {
+            if (!res.ok) throw new Error("Invoice belum tersedia");
+            return res.json();
+        })
+        .then(data => {
+
+            document.getElementById('invNumber').innerText = data.invoice_number;
+            document.getElementById('invDate').innerText =
+                new Date(data.created_at).toLocaleDateString('id-ID');
+
+            let itemsHtml = '';
+            data.items.forEach(item => {
+                itemsHtml += `
+                    <tr>
+                        <td><strong>${item.menu.name}</strong></td>
+                        <td style="text-align:center;">${item.quantity}</td>
+                        <td style="text-align:right;">Rp ${Number(item.price).toLocaleString('id-ID')}</td>
+                        <td style="text-align:right;">Rp ${Number(item.subtotal).toLocaleString('id-ID')}</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('invItems').innerHTML = itemsHtml;
+
+            document.getElementById('invTotal').innerText =
+                "Rp " + Number(data.total_price).toLocaleString('id-ID');
+
+            document.getElementById('modalInvoice').classList.add('active');
+        })
+        .catch(err => alert(err.message));
+}
+
+function closeInvoice() {
+    document.getElementById('modalInvoice').classList.remove('active');
+}

@@ -148,13 +148,13 @@
                     <textarea name="description" placeholder="Jelaskan detail menu..."></textarea>
                 </div>
 
+                <div class="modal-footer">
+                    <button type="submit" class="btn-primary" style="width: auto; padding: 12px 30px;">
+                        Simpan Menu
+                    </button>
+                </div>
             </div>
 
-            <div class="modal-footer">
-                <button type="submit" class="btn-primary" style="width: auto; padding: 12px 30px;">
-                    Simpan Menu
-                </button>
-            </div>
         </form>
 
     </div>
@@ -208,17 +208,13 @@
                     <textarea name="description" id="editDescription"></textarea>
                 </div>
 
+                <div class="modal-footer">
+                    <button type="submit" class="btn-primary" style="width: auto; padding: 12px 30px;">
+                        Update Menu
+                    </button>
+                </div>
             </div>
 
-            <div class="modal-footer">
-                <button type="button" class="btn-outline" onclick="closeModal()">
-                    Batal
-                </button>
-
-                <button type="submit" class="btn-primary" style="width: auto; padding: 12px 30px;">
-                    Update Menu
-                </button>
-            </div>
 
         </form>
     </div>

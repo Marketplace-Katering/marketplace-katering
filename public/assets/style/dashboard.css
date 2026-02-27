@@ -1,4 +1,6 @@
-/* 1. VARIABLES & FONTS */
+/* ============================================
+    1. VARIABLES & FONTS
+    ============================================ */
 :root {
     --primary: #8a70d6;
     --primary-hover: #765bc2;
@@ -13,9 +15,13 @@
     --radius-lg: 25px;
     --radius-md: 20px;
     --radius-sm: 12px;
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.03);
+    --shadow-modal: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
-/* 2. GLOBAL RESET */
+/* ============================================
+    2. GLOBAL RESET
+    ============================================ */
 * {
     margin: 0;
     padding: 0;
@@ -30,7 +36,9 @@ body {
     line-height: 1.6;
 }
 
-/* 3. LAYOUT STRUCTURE */
+/* ============================================
+    3. LAYOUT STRUCTURE
+    ============================================ */
 .dashboard-wrapper {
     display: flex;
     min-height: 100vh;
@@ -43,7 +51,9 @@ body {
     transition: var(--transition);
 }
 
-/* 4. SIDEBAR */
+/* ============================================
+    4. SIDEBAR
+    ============================================ */
 .sidebar {
     width: var(--sidebar-w);
     background-color: var(--primary);
@@ -82,7 +92,11 @@ body {
     font-size: 20px;
 }
 
-/* 5. SHARED COMPONENTS (Buttons, Inputs, Headers) */
+/* ============================================
+    5. SHARED COMPONENTS
+    ============================================ */
+
+/* --- HEADERS --- */
 .top-header {
     display: flex;
     justify-content: space-between;
@@ -100,6 +114,7 @@ body {
 .section-header h2 {
     font-size: 18px;
 }
+
 .section-header a {
     color: var(--primary);
     text-decoration: none;
@@ -107,7 +122,7 @@ body {
     font-weight: 600;
 }
 
-/* Inputs */
+/* --- FORM INPUTS --- */
 .input-group {
     text-align: left;
     margin-bottom: 18px;
@@ -136,25 +151,10 @@ body {
     box-shadow: 0 0 0 4px rgba(138, 112, 214, 0.1);
 }
 
-/* Buttons */
-.btn-primary {
-    width: 100%;
-    padding: 14px;
-    background-color: var(--primary);
-    color: white;
-    border: none;
-    border-radius: var(--radius-sm);
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: var(--transition);
-}
-
-/* --- TEXTAREA STYLE --- */
-
+/* --- TEXTAREA --- */
 .input-group textarea {
     width: 100%;
-    min-height: 120px; /* Memberikan tinggi minimal */
+    min-height: 120px;
     padding: 12px 16px;
     border: 2px solid var(--border-color);
     border-radius: var(--radius-sm);
@@ -162,7 +162,7 @@ body {
     transition: var(--transition);
     font-size: 14px;
     color: var(--text-dark);
-    resize: vertical; /* Memungkinkan user resize hanya secara vertikal agar tidak merusak layout */
+    resize: vertical;
     line-height: 1.6;
 }
 
@@ -172,13 +172,11 @@ body {
     background-color: #fff;
 }
 
-/* Placeholder style untuk textarea */
 .input-group textarea::placeholder {
     color: var(--text-muted);
     opacity: 0.6;
 }
 
-/* Scrollbar kustom untuk textarea agar lebih estetik di Chrome/Safari */
 .input-group textarea::-webkit-scrollbar {
     width: 8px;
 }
@@ -195,6 +193,20 @@ body {
 
 .input-group textarea::-webkit-scrollbar-thumb:hover {
     background: var(--primary);
+}
+
+/* --- BUTTONS --- */
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
 }
 
 .btn-primary:hover {
@@ -219,7 +231,28 @@ body {
     color: var(--text-dark);
 }
 
-/* 6. DASHBOARD SPECIFIC */
+.btn-close {
+    background: #f5f5f5;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 20px;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.btn-close:hover {
+    background: #fee;
+    color: #ff4d4f;
+}
+
+/* ============================================
+    6. SEARCH & TABLE
+    ============================================ */
+
+/* --- SEARCH BAR --- */
 .search-bar {
     background: white;
     padding: 10px 20px;
@@ -235,6 +268,12 @@ body {
     outline: none;
 }
 
+.search-wrapper {
+    margin-bottom: 30px;
+    max-width: 400px;
+}
+
+/* --- TABLES & CONTAINERS --- */
 .content-grid {
     display: grid;
     grid-template-columns: 2fr 1fr;
@@ -247,26 +286,276 @@ body {
     background: white;
     padding: 25px;
     border-radius: var(--radius-md);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    box-shadow: var(--shadow-soft);
 }
 
+.table-container {
+    background: white;
+    padding: 25px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    width: 100%;
+    display: block; /* Penting untuk scroll */
+    overflow-x: auto; /* Aktifkan scroll horizontal */
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-container::-webkit-scrollbar {
+    height: 6px;
+}
+.table-container::-webkit-scrollbar-thumb {
+    background: var(--light-bg);
+    border-radius: 10px;
+}
+
+/* --- DATA TABLE --- */
+.data-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+.data-table th {
+    padding: 15px;
+    background-color: #fcfcfc;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: left;
+    font-size: 12px;
+    white-space: nowrap; /* Mencegah judul kolom turun ke bawah (wrap) */
+}
+
+.data-table td {
+    padding: 15px;
+    border-bottom: 1px solid #f8f8f8;
+    vertical-align: middle;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap; /* Menjaga konten tetap satu baris agar tabel melebar ke samping */
+}
+
+
+.table-tools {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+/* --- GENERIC TABLE --- */
 table {
     width: 100%;
     border-collapse: collapse;
 }
-th {
+
+table th {
     text-align: left;
     color: var(--text-muted);
     font-size: 12px;
     padding-bottom: 15px;
     border-bottom: 1px solid #eee;
 }
-td {
+
+table td {
     padding: 15px 0;
     font-size: 14px;
     font-weight: 500;
 }
 
+/* ============================================
+    7. MENU GRID & CARDS
+    ============================================ */
+
+/* --- MENU CONTAINER --- */
+.menu-container {
+    margin-top: 20px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* --- MENU CARD --- */
+.menu-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+    border: 1px solid rgba(138, 112, 214, 0.05);
+}
+
+.menu-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(138, 112, 214, 0.12);
+}
+
+.card-image {
+    position: relative;
+    height: 180px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.menu-card:hover .card-image img {
+    transform: scale(1.1);
+}
+
+.price-tag {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: var(--primary);
+    color: white;
+    padding: 6px 15px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(138, 112, 214, 0.3);
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.card-content p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-edit-small {
+    flex: 1;
+    background: var(--light-bg);
+    color: var(--primary);
+    border: none;
+    padding: 8px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-edit-small:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-delete-small {
+    background: #fff1f0;
+    color: #ff4d4f;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-delete-small:hover {
+    background: #ff4d4f;
+    color: white;
+}
+
+/* --- MENU IMAGE WRAPPER --- */
+.menu-img-wrapper {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--light-bg);
+}
+
+.menu-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- PRICE & TEXT UTILITIES --- */
+.price-badge {
+    background-color: rgba(138, 112, 214, 0.1);
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.text-truncate {
+    display: inline-block;
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* --- ACTION BUTTONS --- */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.btn-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-icon.edit {
+    background-color: #f0f4ff;
+    color: #4e73df;
+}
+
+.btn-icon.delete {
+    background-color: #fff1f0;
+    color: #ff4d4f;
+}
+
+.btn-icon:hover {
+    transform: translateY(-2px);
+    opacity: 0.8;
+}
+
+/* ============================================
+    8. PROGRESS & UTILITIES
+    ============================================ */
 .circle-progress {
     width: 45px;
     height: 45px;
@@ -279,7 +568,11 @@ td {
     font-weight: 700;
 }
 
-/* 7. PROFILE PAGE SPECIFIC */
+/* ============================================
+    9. PROFILE PAGE
+    ============================================ */
+
+/* --- PROFILE SECTION --- */
 .profile-section {
     max-width: 1000px;
 }
@@ -323,117 +616,11 @@ td {
     border-top: 1px solid var(--border-color);
 }
 
-/* --- DATA MENU STYLES --- */
+/* ============================================
+    10. MODAL
+    ============================================ */
 
-.table-tools {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 20px;
-}
-
-.data-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0 10px; /* Memberi jarak antar baris */
-}
-
-.data-table th {
-    padding: 15px;
-    background-color: #fcfcfc;
-    color: var(--text-muted);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.data-table tbody tr {
-    transition: var(--transition);
-    background: #fff;
-}
-
-.data-table tbody tr:hover {
-    background-color: #fbfaff;
-    transform: scale(1.005);
-}
-
-.data-table td {
-    padding: 15px;
-    border-bottom: 1px solid #f8f8f8;
-    vertical-align: middle;
-}
-
-/* Menu Photo Wrapper */
-.menu-img-wrapper {
-    width: 50px;
-    height: 50px;
-    border-radius: 12px;
-    overflow: hidden;
-    background-color: var(--light-bg);
-}
-
-.menu-img-wrapper img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* Price Badge */
-.price-badge {
-    background-color: rgba(138, 112, 214, 0.1);
-    color: var(--primary);
-    padding: 6px 12px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 13px;
-    white-space: nowrap;
-}
-
-/* Text Truncate (Agar deskripsi tidak terlalu panjang) */
-.text-truncate {
-    display: inline-block;
-    max-width: 200px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: var(--text-muted);
-    font-size: 13px;
-}
-
-/* Action Buttons */
-.action-buttons {
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-}
-
-.btn-icon {
-    width: 35px;
-    height: 35px;
-    border-radius: 10px;
-    border: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: var(--transition);
-}
-
-.btn-icon.edit {
-    background-color: #f0f4ff;
-    color: #4e73df;
-}
-.btn-icon.delete {
-    background-color: #fff1f0;
-    color: #ff4d4f;
-}
-
-.btn-icon:hover {
-    transform: translateY(-2px);
-    opacity: 0.8;
-}
-
-/* --- MODAL STYLES --- */
-
+/* --- MODAL OVERLAY & CARD --- */
 .modal-overlay {
     position: fixed;
     top: 0;
@@ -443,46 +630,53 @@ td {
     background: rgba(0, 0, 0, 0.4);
     backdrop-filter: blur(5px);
     z-index: 1000;
-    display: flex; /* Tetap flex untuk posisi tengah */
+    display: flex;
     align-items: center;
     justify-content: center;
-    
-    /* Keadaan awal: Sembunyi */
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s ease;
 }
 
-/* Keadaan aktif saat dipanggil JS */
 .modal-overlay.active {
     opacity: 1;
     visibility: visible;
 }
 
-/* Update lebar modal agar pas untuk 2 kolom */
 .modal-card {
     background: white;
     width: 95%;
     max-width: 700px;
     border-radius: var(--radius-lg);
     display: flex;
-    flex-direction: column; /* Mengatur susunan header, body, footer secara vertikal */
-    max-height: 90vh; /* Batas maksimal kartu agar tidak keluar layar browser */
-    overflow: hidden; /* Mencegah seluruh kartu ikut scroll */
+    flex-direction: column;
+    max-height: 90vh;
+    overflow: hidden;
     box-shadow: var(--shadow-modal);
 }
 
+.modal-overlay.active .modal-card {
+    transform: translateY(0);
+}
+
+/* --- MODAL HEADER --- */
+.modal-header {
+    padding: 35px 40px 10px;
+    background-color: white;
+    z-index: 10;
+}
+
+/* --- MODAL BODY --- */
 .modal-body {
-    flex: 1; /* Mengambil ruang sisa di antara header dan footer */
-    padding: 10px 40px; /* Padding samping tetap lega */
-    max-height: 70vh; /* Tinggi area isi form sesuai permintaanmu */
-    overflow-y: auto; /* Aktifkan scroll vertikal hanya di bagian ini */
+    flex: 1;
+    padding: 10px 40px;
+    max-height: 70vh;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-/* Mempercantik Scrollbar di dalam Modal */
 .modal-body::-webkit-scrollbar {
     width: 6px;
 }
@@ -500,37 +694,20 @@ td {
     background: var(--primary);
 }
 
-/* Pastikan grid bekerja di dalam modal */
 .modal-body .form-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr); /* 2 Kolom */
+    grid-template-columns: repeat(2, 1fr);
     gap: 20px;
     margin-bottom: 10px;
 }
 
-
-.modal-overlay.active .modal-card {
-    transform: translateY(0);
+/* --- MODAL FOOTER --- */
+.modal-footer {
+    background-color: white;
+    z-index: 10;
 }
 
-.btn-close {
-    background: #f5f5f5;
-    border: none;
-    width: 35px;
-    height: 35px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 20px;
-    color: var(--text-muted);
-    transition: var(--transition);
-}
-
-.btn-close:hover {
-    background: #fee;
-    color: #ff4d4f;
-}
-
-/* Custom File Input */
+/* --- FILE INPUT --- */
 .file-input-wrapper {
     border: 2px dashed var(--light-bg);
     padding: 30px;
@@ -568,67 +745,527 @@ td {
     max-width: 100%;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis; /* Akan memotong nama file panjang dengan titik-titik (...) */
+    text-overflow: ellipsis;
     padding: 0 10px;
 }
 
-/* Pastikan Footer tetap di bawah dan tidak ikut scroll */
-.modal-footer {
-    padding: 25px 40px; /* Padding menyesuaikan isi body */
+/* ============================================
+    11. MENU DETAIL PAGE
+    ============================================ */
+
+/* --- DETAIL CONTAINER --- */
+.detail-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-back {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: none;
+    background: white;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+}
+
+.btn-back:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* --- MAIN IMAGE CARD --- */
+.main-image-card {
+    background: white;
+    padding: 15px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    height: 100%;
+}
+
+.main-image-card img {
+    width: 100%;
+    height: 750px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+}
+
+/* --- DETAIL INFO CARD --- */
+.detail-info-card {
+    background: white;
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+}
+
+.category-tag {
+    background: var(--light-bg);
+    color: var(--primary);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.menu-title {
+    font-size: 32px;
+    margin: 15px 0 10px;
+    color: var(--text-dark);
+}
+
+.price-display {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 30px;
+}
+
+.info-body h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: var(--text-dark);
+}
+
+.description-text {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+/* --- META GRID --- */
+.meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 25px 0;
     border-top: 1px solid var(--border-color);
-    background-color: white; /* Menutupi konten di bawahnya saat scroll */
-    z-index: 10;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 35px;
 }
 
-.modal-header {
-    padding: 35px 40px 10px; /* Padding atas disesuaikan */
-    background-color: white;
-    z-index: 10;
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
-/* Responsive Table */
-@media (max-width: 992px) {
+.meta-item i {
+    font-size: 20px;
+    color: var(--primary);
+}
+
+.meta-item span {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.meta-item strong {
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+/* --- DELETE BUTTON --- */
+.btn-delete-full {
+    width: 100%;
+    padding: 14px;
+    background: #fff1f0;
+    color: #ff4d4f;
+    border: 1px solid #ffccc7;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-delete-full:hover {
+    background: #ff4d4f;
+    color: white;
+}
+
+/* ============================================
+    12. MERCHANT SECTION
+    ============================================ */
+.merchant-card {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.merchant-card h3 {
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.merchant-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.merchant-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.merchant-item i {
+    font-size: 20px;
+    color: var(--primary);
+}
+
+.merchant-item span {
+    font-size: 12px;
+    color: #888;
+    display: block;
+}
+
+.merchant-item strong {
+    font-size: 14px;
+}
+
+/* ============================================
+    13. ORDER FORM
+    ============================================ */
+.order-form {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.order-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.total-display {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.total-display strong {
+    color: var(--primary);
+}
+
+.btn-order {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* ============================================
+    14. HISTORY & INVOICE
+    ============================================ */
+
+/* --- HISTORY UTILITIES --- */
+.total-price {
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.menu-list-cell {
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-list-cell small {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+/* --- STATUS BADGES --- */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-badge.success,
+.status-badge.selesai {
+    background: #e6fffa;
+    color: #38b2ac;
+}
+
+.status-badge.warning,
+.status-badge.proses {
+    background: #fffaf0;
+    color: #ed8936;
+}
+
+.status-badge.danger {
+    background: #fff5f5;
+    color: #e53e3e;
+}
+
+.status-badge.info {
+    background: #fefcbf;
+    color: #d69e2e;
+}
+
+/* --- STATUS SELECT --- */
+.status-select {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.status-pending {
+    background: #e0f2fe;
+}
+
+.status-confirmed {
+    background: #fef9c3;
+}
+
+.status-completed {
+    background: #dcfce7;
+}
+
+.status-cancelled {
+    background: #fee2e2;
+}
+
+/* --- INVOICE BUTTON --- */
+.btn-invoice {
+    background: white;
+    color: var(--primary);
+    border: 2px solid var(--light-bg);
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.btn-invoice:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(138, 112, 214, 0.2);
+}
+
+.btn-invoice i {
+    font-size: 16px;
+}
+
+/* ============================================
+    15. INVOICE MODAL
+    ============================================ */
+
+/* --- INVOICE CARD --- */
+.invoice-card {
+    max-width: 650px;
+}
+
+.invoice-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-mini {
+    width: 30px;
+    height: 30px;
+    background: var(--primary);
+    border-radius: 8px;
+}
+
+/* --- INVOICE META --- */
+.invoice-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px;
+    background: #fbfaff;
+    border-radius: var(--radius-sm);
+    margin-bottom: 25px;
+}
+
+.invoice-meta p {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.invoice-meta span {
+    color: var(--text-muted);
+}
+
+/* --- INVOICE TABLE --- */
+.invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+.invoice-table th {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 2px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.invoice-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #f8f8f8;
+    font-size: 14px;
+}
+
+/* --- INVOICE TOTAL --- */
+.invoice-total {
+    text-align: right;
+    padding: 20px;
+    background: var(--light-bg);
+    border-radius: var(--radius-sm);
+}
+
+.invoice-total p {
+    font-size: 12px;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.invoice-total h3 {
+    font-size: 24px;
+    color: var(--primary);
+    font-weight: 800;
+}
+
+/* ============================================
+    16. PRINT STYLE
+    ============================================ */
+@media print {
+    .sidebar,
+    .top-header,
+    .btn-close,
+    .modal-footer {
+        display: none !important;
+    }
+
+    .modal-overlay {
+        position: relative;
+        background: white;
+    }
+
+    .invoice-card {
+        box-shadow: none;
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* ============================================
+    17. RESPONSIVE DESIGN
+    ============================================ */
+
+/* --- TABLET (1024px) --- */
+@media (max-width: 1024px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-container {
+        grid-template-columns: 1fr;
+    }
+
+    .main-image-card img {
+        height: 300px;
+    }
+
     .table-container {
         overflow-x: auto;
     }
+
     .data-table {
         min-width: 800px;
     }
 }
 
-/* 8. RESPONSIVE DESIGN */
-@media (max-width: 1024px) {
-    .content-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
+/* --- MOBILE (768px) --- */
 @media (max-width: 768px) {
     .sidebar {
         width: 70px;
     }
+
+    .table-container {
+        overflow-x: auto;
+        padding: 10px;
+    }
+
+    .data-table {
+        min-width: 700px;
+    }
+
     .sidebar span {
         display: none;
     }
+
     .main-content {
         margin-left: 70px;
-        padding: 20px;
+        padding: 20px 15px;
     }
+
+    .top-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
     .nav-item {
         padding: 15px;
         justify-content: center;
     }
 }
 
+/* --- SMALL MOBILE (600px) --- */
 @media (max-width: 600px) {
     .profile-banner {
         flex-direction: column;
         text-align: center;
         padding: 30px;
     }
+
     .form-footer {
         flex-direction: column-reverse;
     }
+
     .form-footer button {
         width: 100%;
     }
@@ -636,9 +1273,14 @@ td {
     .modal-body .form-grid {
         grid-template-columns: 1fr;
     }
+
     .modal-card {
         padding: 20px;
         max-height: 90vh;
-        overflow-y: auto; /* Agar bisa scroll di HP jika form kepanjangan */
+        overflow-y: auto;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
     }
 }

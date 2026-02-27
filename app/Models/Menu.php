@@ -26,4 +26,9 @@ class Menu extends Model
     {
         return $this->belongsTo(Merchant::class);
     }
+
+    public function orderItems()
+    {
+        return $this->hasMany(OrderItem::class);
+    }
 }

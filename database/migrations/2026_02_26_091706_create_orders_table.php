@@ -17,7 +17,7 @@ return new class extends Migration {
                   ->onDelete('cascade');
 
             $table->foreignId('merchant_id')
-                  ->constrained('users')
+                  ->constrained('merchants')
                   ->onDelete('cascade');
 
             $table->date('delivery_date');
