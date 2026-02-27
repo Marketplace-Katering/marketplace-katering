@@ -49,6 +49,9 @@ body {
     margin-left: var(--sidebar-w);
     padding: 40px;
     transition: var(--transition);
+    /* Gunakan min-width: 0 untuk mencegah flex-item meluap keluar */
+    min-width: 0; 
+    width: calc(100% - var(--sidebar-w));
 }
 
 /* ============================================
@@ -295,9 +298,11 @@ body {
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-soft);
     width: 100%;
-    display: block; /* Penting untuk scroll */
-    overflow-x: auto; /* Aktifkan scroll horizontal */
+    display: block;
+    overflow-x: auto; 
+    overflow-y: hidden; /* Mencegah double scrollbar vertikal */
     -webkit-overflow-scrolling: touch;
+    position: relative; /* Menjaga konteks layout */
 }
 
 .table-container::-webkit-scrollbar {
@@ -311,9 +316,19 @@ body {
 /* --- DATA TABLE --- */
 .data-table {
     width: 100%;
-    min-width: 900px;
+    /* Gunakan min-width yang cukup lebar agar kolom punya ruang */
+    min-width: 850px; 
     border-collapse: separate;
     border-spacing: 0 10px;
+    table-layout: auto; /* Biarkan browser menghitung lebar kolom secara alami */
+}
+
+.data-table th,
+.data-table td {
+    padding: 15px;
+    text-align: left;
+    /* PAKSA teks tetap satu baris agar tabel melebar ke kanan */
+    white-space: nowrap; 
 }
 
 .data-table th {
